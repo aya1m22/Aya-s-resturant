@@ -1,0 +1,11 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ./scripts/start-dev.js",
+    "migrate": "C:/Users/Aya/OneDrive/Desktop/projectt/venv/Scripts/python.exe manage.py migrate",
+    "seed": "C:/Users/Aya/OneDrive/Desktop/projectt/venv/Scripts/python.exe manage.py seed_data",
+    "test": "C:/Users/Aya/OneDrive/Desktop/projectt/venv/Scripts/python.exe manage.py test"
+  }
+}

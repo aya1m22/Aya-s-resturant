@@ -1,0 +1,7 @@
+Django
+djangorestframework
+djangorestframework-simplejwt
+pillow
+django-cors-headers
+python-dotenv
+mysqlclient
