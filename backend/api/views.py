@@ -44,10 +44,15 @@ class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = (permissions.AllowAny,)
 
 
-class RestaurantViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Restaurant.objects.filter(is_active=True).order_by('name')
+class RestaurantViewSet(viewsets.ModelViewSet):
     serializer_class = RestaurantSerializer
-    permission_classes = (permissions.AllowAny,)
+    permission_classes = (IsAdminForWrite,)
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_authenticated and (user.is_staff or user.is_superuser):
+            return Restaurant.objects.all().order_by('name')
+        return Restaurant.objects.filter(is_active=True).order_by('name')
 
 
 class ProductViewSet(viewsets.ModelViewSet):
@@ -172,7 +177,10 @@ class OrderViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = (permissions.IsAuthenticated,)
 
     def get_queryset(self):
-        return Order.objects.filter(user=self.request.user).order_by('-created_at')
+        user = self.request.user
+        if user.is_staff or user.is_superuser:
+            return Order.objects.all().order_by('-created_at')
+        return Order.objects.filter(user=user).order_by('-created_at')
 
     def create(self, request, *args, **kwargs):
         user = request.user

@@ -30,22 +30,24 @@ const Navbar = () => {
           <Link to="/restaurants" className="nav-link" role="menuitem">Restaurants</Link>
           <Link to="/pallets" className="nav-link" role="menuitem">Pallets</Link>
 
-          <Link to="/cart" className="nav-link" role="menuitem" aria-label={`Cart with ${totalItems} items`} style={{ position: 'relative' }}>
-            <ShoppingBag />
-            {totalItems > 0 && (
-              <span style={{
-                position: 'absolute', top: -6, right: -8,
-                background: 'var(--primary)', color: 'white',
-                borderRadius: '50%', width: '18px', height: '18px',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '0.72rem', fontWeight: 700,
-                transform: animate ? 'scale(1.3)' : 'scale(1)',
-                transition: 'transform 240ms ease'
-              }} aria-hidden>
-                {totalItems}
-              </span>
-            )}
-          </Link>
+          {(!user || !user.is_admin) && (
+            <Link to="/cart" className="nav-link" role="menuitem" aria-label={`Cart with ${totalItems} items`} style={{ position: 'relative' }}>
+              <ShoppingBag />
+              {totalItems > 0 && (
+                <span style={{
+                  position: 'absolute', top: -6, right: -8,
+                  background: 'var(--primary)', color: 'white',
+                  borderRadius: '50%', width: '18px', height: '18px',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: '0.72rem', fontWeight: 700,
+                  transform: animate ? 'scale(1.3)' : 'scale(1)',
+                  transition: 'transform 240ms ease'
+                }} aria-hidden>
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+          )}
 
           {user ? (
             <>

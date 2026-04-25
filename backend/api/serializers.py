@@ -65,9 +65,12 @@ class CategorySerializer(serializers.ModelSerializer):
 
 
 class RestaurantSerializer(serializers.ModelSerializer):
+    image = Base64ImageField(required=False, allow_null=True)
+
     class Meta:
         model = Restaurant
         fields = '__all__'
+        read_only_fields = ('slug',)
 
 
 class ReviewSerializer(serializers.ModelSerializer):
