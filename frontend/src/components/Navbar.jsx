@@ -55,7 +55,7 @@ const Navbar = () => {
                 Welcome, {user.first_name || user.username}
               </span>
               {user.is_admin && (
-                <Link to="/admin" className="nav-link" role="menuitem" style={{ marginRight: '0.5rem' }}>Admin</Link>
+                <a href="http://localhost:8000/admin" className="nav-link" role="menuitem" style={{ marginRight: '0.5rem' }}>Admin</a>
               )}
               <Link to="/profile" className="nav-link" role="menuitem" aria-label="Profile"><User /></Link>
             </>

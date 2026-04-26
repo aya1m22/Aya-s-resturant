@@ -16,6 +16,11 @@ import About from './pages/About';
 import Support from './pages/Support';
 import Pallets from './pages/Pallets';
 
+const ExternalRedirect = ({ url }) => {
+  window.location.href = url;
+  return null;
+};
+
 function App() {
   return (
     <Router>
@@ -30,7 +35,7 @@ function App() {
             <Route path="/product/:slug" element={<ProductDetail />} />
             <Route path="/restaurants" element={<Restaurants />} />
             <Route path="/pallets" element={<Pallets />} />
-            <Route path="/admin" element={<Admin />} />
+            <Route path="/admin" element={<ExternalRedirect url="http://localhost:8000/admin" />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/profile" element={<Profile />} />
